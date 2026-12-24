@@ -1,0 +1,873 @@
+{
+  "engines": {
+    "spark": "3.5.3",
+    "duckdb": "v2.0.1"
+  },
+  "rows": 16,
+  "runs": [
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "mask-alphanum(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "show-first-4(string)",
+      "duckdb_vs_reference": [
+        {
+          "id": 14,
+          "expected": null,
+          "got": ""
+        }
+      ],
+      "spark_vs_reference": [],
+      "engines_agree": false
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "show-last-4(string)",
+      "duckdb_vs_reference": [
+        {
+          "id": 14,
+          "expected": null,
+          "got": ""
+        }
+      ],
+      "spark_vs_reference": [],
+      "engines_agree": false
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "replace-with-null(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "truncate-to-year(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "truncate-to-month(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "truncate-to-year(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "truncate-to-month(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "truncate-to-year(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "truncate-to-month(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "sha-256-global(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "sha-256-global(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "sha-256-global(long)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "UTC",
+      "case": "sha-256-global(binary)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "mask-alphanum(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "show-first-4(string)",
+      "duckdb_vs_reference": [
+        {
+          "id": 14,
+          "expected": null,
+          "got": ""
+        }
+      ],
+      "spark_vs_reference": [],
+      "engines_agree": false
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "show-last-4(string)",
+      "duckdb_vs_reference": [
+        {
+          "id": 14,
+          "expected": null,
+          "got": ""
+        }
+      ],
+      "spark_vs_reference": [],
+      "engines_agree": false
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "replace-with-null(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "truncate-to-year(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "truncate-to-month(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "truncate-to-year(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "truncate-to-month(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "truncate-to-year(timestamptz)",
+      "duckdb_vs_reference": [
+        {
+          "id": 0,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 1,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 2,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 3,
+          "expected": "1672531200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 5,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 6,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 7,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 8,
+          "expected": "1672531200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 10,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 11,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 12,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 13,
+          "expected": "1672531200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 15,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        }
+      ],
+      "spark_vs_reference": [
+        {
+          "id": 0,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 1,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 2,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 3,
+          "expected": "1672531200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 5,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 6,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 7,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 8,
+          "expected": "1672531200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 10,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 11,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 12,
+          "expected": "1704067200000000",
+          "got": "1704088800000000"
+        },
+        {
+          "id": 13,
+          "expected": "1672531200000000",
+          "got": "1672552800000000"
+        },
+        {
+          "id": 15,
+          "expected": "1704067200000000",
+          "got": "1672552800000000"
+        }
+      ],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "truncate-to-month(timestamptz)",
+      "duckdb_vs_reference": [
+        {
+          "id": 0,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 1,
+          "expected": "1719792000000000",
+          "got": "1717218000000000"
+        },
+        {
+          "id": 2,
+          "expected": "1719792000000000",
+          "got": "1719810000000000"
+        },
+        {
+          "id": 3,
+          "expected": "1701388800000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 5,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 6,
+          "expected": "1719792000000000",
+          "got": "1717218000000000"
+        },
+        {
+          "id": 7,
+          "expected": "1719792000000000",
+          "got": "1719810000000000"
+        },
+        {
+          "id": 8,
+          "expected": "1701388800000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 10,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 11,
+          "expected": "1719792000000000",
+          "got": "1717218000000000"
+        },
+        {
+          "id": 12,
+          "expected": "1719792000000000",
+          "got": "1719810000000000"
+        },
+        {
+          "id": 13,
+          "expected": "1701388800000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 15,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        }
+      ],
+      "spark_vs_reference": [
+        {
+          "id": 0,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 1,
+          "expected": "1719792000000000",
+          "got": "1717218000000000"
+        },
+        {
+          "id": 2,
+          "expected": "1719792000000000",
+          "got": "1719810000000000"
+        },
+        {
+          "id": 3,
+          "expected": "1701388800000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 5,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 6,
+          "expected": "1719792000000000",
+          "got": "1717218000000000"
+        },
+        {
+          "id": 7,
+          "expected": "1719792000000000",
+          "got": "1719810000000000"
+        },
+        {
+          "id": 8,
+          "expected": "1701388800000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 10,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 11,
+          "expected": "1719792000000000",
+          "got": "1717218000000000"
+        },
+        {
+          "id": 12,
+          "expected": "1719792000000000",
+          "got": "1719810000000000"
+        },
+        {
+          "id": 13,
+          "expected": "1701388800000000",
+          "got": "1701410400000000"
+        },
+        {
+          "id": 15,
+          "expected": "1704067200000000",
+          "got": "1701410400000000"
+        }
+      ],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(long)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "direct",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(binary)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "mask-alphanum(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "show-first-4(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "show-last-4(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "replace-with-null(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "mask-to-fixed-value(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "truncate-to-year(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "truncate-to-month(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "truncate-to-year(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "truncate-to-month(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "truncate-to-year(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "truncate-to-month(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "sha-256-global(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "sha-256-global(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "sha-256-global(long)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "UTC",
+      "case": "sha-256-global(binary)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "mask-alphanum(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "show-first-4(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "show-last-4(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "replace-with-null(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "mask-to-fixed-value(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "truncate-to-year(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "truncate-to-month(date)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "truncate-to-year(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "truncate-to-month(timestamp)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "truncate-to-year(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "truncate-to-month(timestamptz)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(string)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(int)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(long)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    },
+    {
+      "variant": "corrected",
+      "zone": "America/Chicago",
+      "case": "sha-256-global(binary)",
+      "duckdb_vs_reference": [],
+      "spark_vs_reference": [],
+      "engines_agree": true
+    }
+  ]
+}

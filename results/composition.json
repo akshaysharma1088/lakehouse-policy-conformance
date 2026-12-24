@@ -1,0 +1,14 @@
+{
+  "duckdb": {
+    "predicate on masked column, mask before predicate": 0,
+    "predicate on masked column, predicate before mask": 1,
+    "first id when ordering by masked column": 4,
+    "ids with masked value NULL": 1
+  },
+  "spark": {
+    "predicate on masked column, mask before predicate": 0,
+    "predicate on masked column, predicate before mask": 1,
+    "first id when ordering by masked column": 14,
+    "ids with masked value NULL": 1
+  }
+}
