@@ -7,7 +7,7 @@ from pathlib import Path
 def status(diff):
     if isinstance(diff, str):
         return "error"
-    return "match" if not diff else f"{len(diff)} of 16 rows differ"
+    return "match" if not diff else f"{len({d['id'] for d in diff})} of 16 rows differ"
 
 
 def main(work: str, out: str) -> None:

@@ -16,10 +16,11 @@ specification text, do the two engines return the same values as a reference wri
 | `make_table.py` | Writes one Iceberg table of 16 synthetic edge-value rows with PyIceberg |
 | `reference.py` | Expected output for each action, written from the specification text |
 | `engine_sql.py` | Each action in DuckDB SQL and Spark SQL: a direct translation, and corrections where the direct one differed |
-| `run_suite.py` | Runs every case on both engines under two session time zones and compares with the reference |
+| `run_suite.py` | Runs every case on both engines under two session time zones and compares with the reference, checking row ids, row counts, value types and values |
+| `test_compare.py` | Checks that the comparator reports missing, extra and repeated rows |
 | `composition.py` | Two cases where a mask meets a user predicate or an `ORDER BY` |
 | `summarize.py` | Writes `results/RESULTS.md` from the raw results |
-| `results/` | Output of the run reported below |
+| `results/` | Output of the run reported below, including the full expected and actual values for every case |
 
 ## Run it
 

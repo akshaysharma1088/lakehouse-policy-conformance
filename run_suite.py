@@ -23,7 +23,7 @@ def run_duckdb(files, exprs, zone):
     out = {}
     for name, expr in exprs.items():
         try:
-            out[name] = [r[1] for r in con.execute(f"SELECT id, {expr} AS v FROM t ORDER BY id").fetchall()]
+            out[name] = [(r[0], r[1]) for r in con.execute(f"SELECT id, {expr} AS v FROM t ORDER BY id").fetchall()]
         except Exception as exc:  # recorded, not hidden
             out[name] = f"ERROR: {type(exc).__name__}: {str(exc)[:300]}"
     version = con.execute("SELECT version()").fetchone()[0]
@@ -37,17 +37,42 @@ def run_spark(spark, files, exprs, zone):
     out = {}
     for name, expr in exprs.items():
         try:
-            out[name] = [r[1] for r in spark.sql(f"SELECT id, {expr} AS v FROM t ORDER BY id").collect()]
+            out[name] = [(r[0], r[1]) for r in spark.sql(f"SELECT id, {expr} AS v FROM t ORDER BY id").collect()]
         except Exception as exc:
             out[name] = f"ERROR: {type(exc).__name__}: {str(exc)[:300]}"
     return out
 
 
-def compare(expected, got, rows):
-    """Return a list of mismatching rows: (id, input summary, expected, got)."""
+def compare(expected, got):
+    """Compare one engine's rows with the reference.
+
+    `expected` is a list of canonical values indexed by row id. `got` is a list of (id, value) pairs,
+    or an error string. Returns a list of problems, empty when the engine matches. A missing row, an
+    extra row, a repeated id, a value that is not canonical text or NULL, and a wrong value are each
+    reported, so a short or long result can never pass.
+    """
     if isinstance(got, str):
         return got
-    return [{"id": i, "expected": e, "got": g} for i, (e, g) in enumerate(zip(expected, got)) if e != g]
+    problems = []
+    seen = {}
+    for row_id, value in got:
+        if row_id in seen:
+            problems.append({"id": row_id, "problem": "repeated id"})
+        seen[row_id] = value
+    for row_id, want in enumerate(expected):
+        if row_id not in seen:
+            problems.append({"id": row_id, "problem": "missing row", "expected": want})
+            continue
+        value = seen[row_id]
+        if value is not None and not isinstance(value, str):
+            problems.append({"id": row_id, "problem": f"type {type(value).__name__}, not text",
+                             "expected": want, "got": repr(value)})
+        elif value != want:
+            problems.append({"id": row_id, "problem": "wrong value", "expected": want, "got": value})
+    for row_id in seen:
+        if not isinstance(row_id, int) or not 0 <= row_id < len(expected):
+            problems.append({"id": row_id, "problem": "extra row", "got": seen[row_id]})
+    return problems
 
 
 def main(work: str) -> None:
@@ -76,9 +101,12 @@ def main(work: str) -> None:
             for name in expected:
                 results["runs"].append({
                     "variant": variant, "zone": zone, "case": name,
-                    "duckdb_vs_reference": compare(expected[name], d_got[name], rows),
-                    "spark_vs_reference": compare(expected[name], s_got[name], rows),
+                    "duckdb_vs_reference": compare(expected[name], d_got[name]),
+                    "spark_vs_reference": compare(expected[name], s_got[name]),
                     "engines_agree": d_got[name] == s_got[name],
+                    "expected": expected[name],
+                    "duckdb": d_got[name],
+                    "spark": s_got[name],
                 })
     spark.stop()
     (work_dir / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False, default=str))
